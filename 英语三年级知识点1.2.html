@@ -1,0 +1,1789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>三年级英语知识点闪卡学习系统</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a2980 0%, #26d0ce 100%);
+            min-height: 100vh;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            color: white;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            margin-bottom: 20px;
+        }
+        
+        .mode-selector {
+            display: flex;
+            justify-content: center;
+            margin-bottom: 30px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            padding: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .mode-btn {
+            padding: 12px 30px;
+            margin: 0 10px;
+            border: none;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.3);
+            color: white;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .mode-btn.active {
+            background: #ff6b6b;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .mode-btn:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 20px;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: rgba(255, 255, 255, 0.15);
+            border-radius: 15px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .control-group {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+        
+        label {
+            color: white;
+            font-weight: bold;
+        }
+        
+        select, button {
+            padding: 12px 20px;
+            border-radius: 10px;
+            border: none;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        select {
+            background: white;
+            color: #333;
+            min-width: 180px;
+        }
+        
+        .btn {
+            background: #ff6b6b;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+        
+        .btn:hover {
+            background: #ff5252;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 40px;
+        }
+        
+        /* 卡片容器 */
+        .card-container {
+            width: 550px;
+            height: 380px;
+            perspective: 1000px;
+            margin: 0 20px;
+        }
+        
+        .card {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+            cursor: pointer;
+        }
+        
+        .card.flipped {
+            transform: rotateY(180deg);
+        }
+        
+        .card-front, .card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            padding: 30px;
+            overflow: hidden;
+        }
+        
+        .card-front {
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            color: #333;
+        }
+        
+        .card-back {
+            background: linear-gradient(135deg, #a1c4fd 0%, #c2e9fb 100%);
+            color: #333;
+            transform: rotateY(180deg);
+        }
+        
+        .word {
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .sentence {
+            font-size: 2.2rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            text-align: center;
+            line-height: 1.4;
+        }
+        
+        .unit-tag {
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        
+        .card-actions {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .card-btn {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.3);
+            color: #2c3e50;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .card-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+            transform: scale(1.1);
+        }
+        
+        .favorite-btn {
+            position: absolute;
+            top: 15px;
+            left: 15px;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(255, 255, 255, 0.3);
+            color: #ccc;
+            font-size: 1.2rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            z-index: 10; /* 确保在卡片内容上方 */
+        }
+        
+        .favorite-btn.favorited {
+            color: #ff6b6b;
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .favorite-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        .progress {
+            text-align: center;
+            color: white;
+            font-size: 1.1rem;
+            margin-bottom: 20px;
+        }
+        
+        .meaning {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            color: #2c3e50;
+            text-align: center;
+        }
+        
+        .grammar-hint {
+            margin-top: 20px;
+            padding: 15px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 10px;
+            display: none;
+        }
+        
+        .grammar-hint.show {
+            display: block;
+        }
+        
+        .grammar-title {
+            font-weight: bold;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .grammar-content {
+            color: #2c3e50;
+            font-style: italic;
+        }
+        
+        .show-grammar-btn {
+            margin-top: 15px;
+            padding: 10px 20px;
+            background: rgba(255, 255, 255, 0.3);
+            border: none;
+            border-radius: 8px;
+            color: #2c3e50;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: block;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .show-grammar-btn:hover {
+            background: rgba(255, 255, 255, 0.5);
+        }
+        
+        /* 听写模式特定样式 */
+        .dictation-input {
+            margin-top: 20px;
+            padding: 15px;
+            width: 100%;
+            border: 2px solid #2c3e50;
+            border-radius: 10px;
+            font-size: 1.5rem;
+            text-align: center;
+            background: rgba(255, 255, 255, 0.7);
+        }
+        
+        .dictation-result {
+            margin-top: 20px;
+            padding: 15px;
+            border-radius: 10px;
+            font-size: 1.3rem;
+            text-align: center;
+            display: none;
+        }
+        
+        .dictation-result.correct {
+            background: rgba(46, 204, 113, 0.3);
+            color: #27ae60;
+            display: block;
+        }
+        
+        .dictation-result.incorrect {
+            background: rgba(231, 76, 60, 0.3);
+            color: #c0392b;
+            display: block;
+        }
+        
+        .dictation-answer {
+            margin-top: 10px;
+            font-weight: bold;
+        }
+        
+        /* 模态框样式 */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .modal-content {
+            background: white;
+            width: 90%;
+            max-width: 800px;
+            max-height: 80vh;
+            border-radius: 20px;
+            padding: 30px;
+            overflow-y: auto;
+            position: relative;
+        }
+        
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 25px;
+        }
+        
+        .modal-title {
+            font-size: 1.8rem;
+            color: #2c3e50;
+        }
+        
+        .close-btn {
+            background: none;
+            border: none;
+            font-size: 1.8rem;
+            cursor: pointer;
+            color: #7f8c8d;
+        }
+        
+        .favorites-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        
+        .favorite-item {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-left: 5px solid #1a2980;
+        }
+        
+        .favorite-word {
+            font-weight: bold;
+            font-size: 1.2rem;
+            color: #2c3e50;
+        }
+        
+        .favorite-meaning {
+            color: #7f8c8d;
+            margin-top: 5px;
+        }
+        
+        .remove-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .empty-favorites {
+            text-align: center;
+            padding: 40px;
+            color: #7f8c8d;
+            font-size: 1.2rem;
+        }
+        
+        /* 听写模式选择器样式 */
+        .dictation-mode-selector {
+            display: none;
+            margin-top: 10px;
+        }
+        
+        .dictation-mode-selector.active {
+            display: block;
+        }
+        
+        .dictation-mode-btns {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+        }
+        
+        .dictation-mode-btn {
+            padding: 8px 15px;
+            border-radius: 8px;
+            border: 2px solid white;
+            background: transparent;
+            color: white;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .dictation-mode-btn.active {
+            background: white;
+            color: #1a2980;
+        }
+        
+        @media (max-width: 768px) {
+            .card-container {
+                width: 90%;
+                height: 340px;
+            }
+            
+            .word {
+                font-size: 2.8rem;
+            }
+            
+            .sentence {
+                font-size: 1.8rem;
+            }
+            
+            .meaning {
+                font-size: 2rem;
+            }
+            
+            .controls {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .control-group {
+                width: 100%;
+            }
+            
+            select {
+                width: 100%;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .card-container {
+                height: 320px;
+            }
+            
+            .word {
+                font-size: 2.2rem;
+            }
+            
+            .sentence {
+                font-size: 1.5rem;
+            }
+            
+            .meaning {
+                font-size: 1.8rem;
+            }
+            
+            .mode-selector {
+                flex-direction: column;
+                gap: 10px;
+            }
+            
+            .mode-btn {
+                width: 100%;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>三年级英语知识点闪卡学习系统</h1>
+            <p class="subtitle">语法句型 + 单词记忆 + 听写测试 - 全面掌握三年级英语知识点</p>
+        </header>
+        
+        <div class="mode-selector">
+            <button class="mode-btn active" id="sentenceModeBtn">
+                <i class="fas fa-comment-alt"></i> 语法句型学习
+            </button>
+            <button class="mode-btn" id="wordModeBtn">
+                <i class="fas fa-book"></i> 单词记忆
+            </button>
+            <button class="mode-btn" id="dictationModeBtn">
+                <i class="fas fa-pencil-alt"></i> 单词听写
+            </button>
+        </div>
+        
+        <!-- 听写模式选择器（只在听写模式下显示） -->
+        <div class="dictation-mode-selector" id="dictationModeSelector">
+            <div class="control-group">
+                <label>听写模式</label>
+                <div class="dictation-mode-btns">
+                    <button class="dictation-mode-btn active" id="chineseToEnglishBtn">中文 → 英文</button>
+                    <button class="dictation-mode-btn" id="englishToChineseBtn">英文 → 中文</button>
+                </div>
+            </div>
+        </div>
+        
+        <div class="controls">
+            <div class="control-group">
+                <label for="unitSelect">选择学习单元</label>
+                <select id="unitSelect">
+                    <option value="all">全部单元</option>
+                    <option value="三年级上学期单元展望">三年级上学期单元展望</option>
+                    <option value="Unit 1">Unit 1</option>
+                    <option value="Unit 2">Unit 2</option>
+                    <option value="Unit 3">Unit 3</option>
+                    <option value="Unit 4">Unit 4</option>
+                    <option value="Unit 5">Unit 5</option>
+                    <option value="Unit 6">Unit 6</option>
+                    <option value="Unit 7">Unit 7</option>
+                    <option value="Unit 8">Unit 8</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label for="studyMode">学习模式</label>
+                <select id="studyMode">
+                    <option value="all">学习所有内容</option>
+                    <option value="favorites">仅学生词本</option>
+                    <option value="random">随机学习</option>
+                </select>
+            </div>
+            
+            <div class="control-group">
+                <label>&nbsp;</label>
+                <button id="nextBtn" class="btn">
+                    <i class="fas fa-random"></i> 随机下一个
+                </button>
+            </div>
+            
+            <div class="control-group">
+                <label>&nbsp;</label>
+                <button id="viewFavoritesBtn" class="btn">
+                    <i class="fas fa-heart"></i> 查看生词本
+                </button>
+            </div>
+        </div>
+        
+        <div class="progress">
+            当前进度: <span id="currentIndex">1</span> / <span id="totalItems">100</span>
+        </div>
+        
+        <div class="main-content">
+            <div class="card-container">
+                <div class="card" id="flashcard">
+                    <!-- 句型模式正面 -->
+                    <div class="card-front" id="sentenceFront">
+                        <button class="favorite-btn" id="favoriteBtn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="unit-tag" id="unitTag">三年级上学期单元展望</div>
+                        <div class="sentence" id="sentenceText">What's your favorite subject?</div>
+                        <div class="grammar-hint" id="grammarHint">
+                            <div class="grammar-title">语法知识点:</div>
+                            <div class="grammar-content" id="grammarContent">询问最喜欢的学科</div>
+                        </div>
+                        <button class="show-grammar-btn" id="showGrammarBtn">
+                            <i class="fas fa-lightbulb"></i> 显示语法提示
+                        </button>
+                    </div>
+                    
+                    <!-- 句型模式背面 -->
+                    <div class="card-back" id="sentenceBack">
+                        <div class="meaning" id="chineseMeaning">你最喜欢的学科是什么？</div>
+                    </div>
+                    
+                    <!-- 单词模式正面 -->
+                    <div class="card-front" id="wordFront" style="display: none;">
+                        <button class="favorite-btn" id="wordFavoriteBtn">
+                            <i class="far fa-heart"></i>
+                        </button>
+                        <div class="unit-tag" id="wordUnitTag">三年级上学期单元展望</div>
+                        <div class="word" id="wordText">student</div>
+                    </div>
+                    
+                    <!-- 单词模式背面 -->
+                    <div class="card-back" id="wordBack" style="display: none;">
+                        <div class="meaning" id="wordMeaning">学生</div>
+                    </div>
+                    
+                    <!-- 听写模式正面（中到英） -->
+                    <div class="card-front" id="dictationFront" style="display: none;">
+                        <div class="unit-tag" id="dictationUnitTag">三年级上学期单元展望</div>
+                        <div class="meaning" id="dictationPrompt">学生</div>
+                        <p style="text-align: center; margin-top: 20px; color: #2c3e50;" id="dictationInstruction">请输入对应的英文单词：</p>
+                        <input type="text" class="dictation-input" id="dictationInput" placeholder="输入英文单词...">
+                        <button class="show-grammar-btn" id="checkDictationBtn" style="margin-top: 20px;">
+                            <i class="fas fa-check"></i> 检查答案
+                        </button>
+                        <div class="dictation-result" id="dictationResult">
+                            <div id="resultMessage"></div>
+                            <div class="dictation-answer" id="correctAnswer"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 听写模式背面（中到英） -->
+                    <div class="card-back" id="dictationBack" style="display: none;">
+                        <div class="word" id="dictationWord">student</div>
+                        <div class="meaning" id="dictationAnswer">学生</div>
+                    </div>
+                    
+                    <!-- 听写模式正面（英到中） -->
+                    <div class="card-front" id="dictationEnglishToChineseFront" style="display: none;">
+                        <div class="unit-tag" id="dictationEnglishToChineseUnitTag">三年级上学期单元展望</div>
+                        <div class="word" id="dictationEnglishToChinesePrompt">student</div>
+                        <p style="text-align: center; margin-top: 20px; color: #2c3e50;" id="dictationEnglishToChineseInstruction">请输入对应的中文意思：</p>
+                        <input type="text" class="dictation-input" id="dictationEnglishToChineseInput" placeholder="输入中文意思...">
+                        <button class="show-grammar-btn" id="checkDictationEnglishToChineseBtn" style="margin-top: 20px;">
+                            <i class="fas fa-check"></i> 检查答案
+                        </button>
+                        <div class="dictation-result" id="dictationEnglishToChineseResult">
+                            <div id="resultMessageEnglishToChinese"></div>
+                            <div class="dictation-answer" id="correctAnswerEnglishToChinese"></div>
+                        </div>
+                    </div>
+                    
+                    <!-- 听写模式背面（英到中） -->
+                    <div class="card-back" id="dictationEnglishToChineseBack" style="display: none;">
+                        <div class="word" id="dictationEnglishToChineseWord">student</div>
+                        <div class="meaning" id="dictationEnglishToChineseAnswer">学生</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="card-actions">
+            <button class="card-btn" id="speakBtn">
+                <i class="fas fa-volume-up"></i>
+            </button>
+            <button class="card-btn" id="flipBtn">
+                <i class="fas fa-sync-alt"></i>
+            </button>
+            <button class="card-btn" id="nextCardBtn">
+                <i class="fas fa-forward"></i>
+            </button>
+        </div>
+        
+        <!-- 生词本模态框 -->
+        <div class="modal" id="favoritesModal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2 class="modal-title">我的生词本</h2>
+                    <button class="close-btn" id="closeModalBtn">&times;</button>
+                </div>
+                
+                <div id="favoritesContainer">
+                    <!-- 生词列表将在这里动态生成 -->
+                    <div class="empty-favorites" id="emptyFavoritesMessage">
+                        <i class="far fa-heart" style="font-size: 3rem; margin-bottom: 15px;"></i>
+                        <p>生词本为空，点击卡片上的心形图标收藏内容</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>三年级英语知识点闪卡学习系统 &copy; 2023 | 包含所有语法句型和单词</p>
+        </footer>
+    </div>
+
+    <script>
+        // 句型数据
+        const sentenceData = [
+            { unit: '三年级上学期单元展望', english: 'What’s your favorite subject?', chinese: '你最喜欢的学科是什么？', grammar: '询问最喜欢的学科' },
+            { unit: '三年级上学期单元展望', english: 'My favorite subject is Art.', chinese: '我最喜欢的学科是美术。', grammar: '表达最喜欢的学科（单数）' },
+            { unit: '三年级上学期单元展望', english: 'My favorite subjects are Art and Music.', chinese: '我最喜欢的学科是美术和音乐。', grammar: '表达最喜欢的学科（复数）' },
+            { unit: '三年级上学期单元展望', english: 'What’s the date today?', chinese: '今天的日期是什么？', grammar: '询问日期' },
+            { unit: '三年级上学期单元展望', english: 'It’s January 1st.', chinese: '一月一号。', grammar: '日期表达（序数词）' },
+            { unit: '三年级上学期单元展望', english: 'I’m wearing purple shoes.', chinese: '我穿着紫色的鞋子。', grammar: '现在进行时（be + v-ing）' },
+            { unit: '三年级上学期单元展望', english: 'I’m doing my homework.', chinese: '我正在做家庭作业。', grammar: '现在进行时（be + v-ing）' },
+            { unit: '三年级上学期单元展望', english: 'I’m listening to music.', chinese: '我正在听音乐。', grammar: '现在进行时（be + v-ing）' },
+            { unit: 'Unit 1', english: 'What do you want?', chinese: '你想要什么？', grammar: '询问某人对食物的需要' },
+            { unit: 'Unit 1', english: 'I want some…', chinese: '我想要一些……', grammar: '表达需要（肯定句）' },
+            { unit: 'Unit 1', english: 'I don’t want any…', chinese: '我不想要任何……', grammar: '表达需要（否定句）' },
+            { unit: 'Unit 1', english: 'What does he/ she want?', chinese: '他/她想要什么？', grammar: '第三人称询问需要' },
+            { unit: 'Unit 1', english: 'He/ She wants some…', chinese: '他/她想要一些……', grammar: '第三人称表达需要（肯定句）' },
+            { unit: 'Unit 1', english: 'He/ She doesn’t want any…', chinese: '他/她不想要任何……', grammar: '第三人称表达需要（否定句）' },
+            { unit: 'Unit 1', english: 'Do you need any…?', chinese: '你们需要……吗？', grammar: '询问是否需要' },
+            { unit: 'Unit 1', english: 'Yes, we do. / No, we don’t.', chinese: '是的，我们需要。/ 不，我们不需要。', grammar: '回答是否需要' },
+            { unit: 'Unit 1', english: 'What do they need?', chinese: '他们需要什么？', grammar: '询问复数主语需要' },
+            { unit: 'Unit 1', english: 'They need…', chinese: '他们需要……', grammar: '复数主语表达需要' },
+            { unit: 'Unit 1', english: 'What do you need?', chinese: '你们需要什么？', grammar: '询问对方需要' },
+            { unit: 'Unit 1', english: 'We need…', chinese: '我们需要……', grammar: '表达己方需要' },
+            { unit: 'Unit 1', english: 'What’s for breakfast / lunch / dinner？', chinese: '早餐/午餐/晚餐吃什么？', grammar: '询问餐点内容' },
+            { unit: 'Unit 1', english: 'I want to make… I need…', chinese: '我想制作……我需要……', grammar: '表述想制作食物及所需材料' },
+            { unit: 'Unit 2', english: 'Excuse me, Where is the park?', chinese: '打扰一下，公园在哪里？', grammar: '问路句型' },
+            { unit: 'Unit 2', english: 'It’s across from the…', chinese: '它在……的对面。', grammar: '方位表达（across from）' },
+            { unit: 'Unit 2', english: 'It’s between the… and the…', chinese: '它在……和……中间。', grammar: '方位表达（between…and…）' },
+            { unit: 'Unit 2', english: 'What is he doing in the…?', chinese: '他在……里正在做什么？', grammar: '现在进行时特殊疑问句' },
+            { unit: 'Unit 2', english: 'He is …ing.', chinese: '他正在……。', grammar: '现在进行时回答（第三人称单数）' },
+            { unit: 'Unit 2', english: 'She is …ing.', chinese: '她正在……。', grammar: '现在进行时回答（第三人称单数）' },
+            { unit: 'Unit 3', english: 'Who works at the …?', chinese: '谁在……工作？', grammar: '询问职业工作场所' },
+            { unit: 'Unit 3', english: 'The … works at the…', chinese: '……在……工作。', grammar: '表达职业工作场所' },
+            { unit: 'Unit 3', english: 'Where does the … work?', chinese: '……在哪里工作？', grammar: '询问职业工作场所' },
+            { unit: 'Unit 3', english: 'What does the cook do?', chinese: '厨师是做什么的？', grammar: '询问职业工作内容' },
+            { unit: 'Unit 3', english: 'The cook makes food.', chinese: '厨师制作食物。', grammar: '表达职业工作内容' },
+            { unit: 'Unit 3', english: 'Does the cook make food?', chinese: '厨师制作食物吗？', grammar: '职业工作内容一般疑问句' },
+            { unit: 'Unit 3', english: 'Yes, he does. / No, he doesn’t.', chinese: '是的，他是。/ 不，他不是。', grammar: '一般疑问句回答' },
+            { unit: 'Unit 3', english: 'How much is this sweater?', chinese: '这件毛衣多少钱？', grammar: '询问单数物品价格' },
+            { unit: 'Unit 3', english: 'It’s $30.', chinese: '它30美元。', grammar: '回答单数物品价格' },
+            { unit: 'Unit 3', english: 'How much are the shoes?', chinese: '这双鞋多少钱？', grammar: '询问复数物品价格' },
+            { unit: 'Unit 3', english: 'They’re $50.', chinese: '它们50美元。', grammar: '回答复数物品价格' },
+            { unit: 'Unit 3', english: 'What’s the matter with him?', chinese: '他怎么了？', grammar: '询问男性病情' },
+            { unit: 'Unit 3', english: 'He has a cold.', chinese: '他感冒了。', grammar: '表达男性病情' },
+            { unit: 'Unit 3', english: 'What’s the matter with her?', chinese: '她怎么了？', grammar: '询问女性病情' },
+            { unit: 'Unit 3', english: 'She has a cold.', chinese: '她感冒了。', grammar: '表达女性病情' },
+            { unit: 'Unit 4', english: 'They’re Danny’s parents.', chinese: '他们是丹尼的父母。', grammar: '名词所有格（单数名词）' },
+            { unit: 'Unit 4', english: 'He’s / She’s Danny’s cousin.', chinese: '他/她是丹尼的表兄妹。', grammar: '名词所有格（单数名词）' },
+            { unit: 'Unit 4', english: 'Who’s he / she?', chinese: '他/她是谁？', grammar: '询问人物身份' },
+            { unit: 'Unit 4', english: 'He’s / She’s his / her uncle / aunt.', chinese: '他/她是他/她的叔叔/阿姨。', grammar: '回答人物身份' },
+            { unit: 'Unit 4', english: 'Who are they?', chinese: '他们是谁？', grammar: '询问复数人物身份' },
+            { unit: 'Unit 4', english: 'They’re his / her parents.', chinese: '他们是他/她的父母。', grammar: '回答复数人物身份' },
+            { unit: 'Unit 4', english: 'This fork is mine.', chinese: '这把叉子是我的。', grammar: '名词性物主代词' },
+            { unit: 'Unit 4', english: 'Whose fork is that?', chinese: '那是谁的叉子？', grammar: '询问物品所属' },
+            { unit: 'Unit 4', english: 'It’s mine.', chinese: '它是我的。', grammar: '名词性物主代词回答' },
+            { unit: 'Unit 4', english: 'How do you use chopsticks?', chinese: '你怎么使用筷子？', grammar: '询问工具使用方法' },
+            { unit: 'Unit 4', english: 'Like this.', chinese: '像这样。', grammar: '示范使用方法' },
+            { unit: 'Unit 4', english: 'This is our / their flag.', chinese: '这是我们的/他们的旗帜。', grammar: '形容词性物主代词' },
+            { unit: 'Unit 4', english: 'It’s ours / theirs.', chinese: '它是我们的/他们的。', grammar: '名词性物主代词' },
+            { unit: 'Unit 5', english: 'The girl is tall. The boy is taller.', chinese: '这个女孩很高。这个男孩更高。', grammar: '形容词比较级（tall→taller, short→shorter等）' },
+            { unit: 'Unit 5', english: 'Who’s taller, Danny or Julie?', chinese: '丹尼和朱莉谁更高？', grammar: '比较级特殊疑问句' },
+            { unit: 'Unit 5', english: 'The red socks are thicker than the blue socks.', chinese: '红色的袜子比蓝色的袜子厚。', grammar: '形容词比较级（thick→thicker, thin→thinner等）' },
+            { unit: 'Unit 5', english: 'Is the red sweater thicker than the blue sweater?', chinese: '红色的毛衣比蓝色的毛衣厚吗？', grammar: '比较级一般疑问句' },
+            { unit: 'Unit 5', english: 'Which one is harder, the marble or the ball?', chinese: '哪一个更硬，弹珠还是球？', grammar: '比较级选择疑问句' },
+            { unit: 'Unit 6', english: 'I make my bed before school.', chinese: '我在上学前整理床铺。', grammar: '一般现在时（日常习惯）' },
+            { unit: 'Unit 6', english: 'When does he make his bed? He makes his bed before school.', chinese: '他什么时候整理床铺？他在上学前整理床铺。', grammar: '一般现在时特殊疑问句（第三人称单数）' },
+            { unit: 'Unit 6', english: 'I always sweep the floor.', chinese: '我总是扫地。', grammar: '频度副词（always, usually, sometimes, never）' },
+            { unit: 'Unit 6', english: 'What are his chores? He always sweeps the floor.', chinese: '他的家务是什么？他总是扫地。', grammar: '一般现在时特殊疑问句（复数主语）' },
+            { unit: 'Unit 6', english: 'I always milk the cows in the morning.', chinese: '我总是在早上挤牛奶。', grammar: '一般现在时（农场家务场景）' },
+            { unit: 'Unit 7', english: 'Where was he yesterday? He was at the beach.', chinese: '他昨天在哪里？他在海滩。', grammar: '一般过去时（be动词was/were）' },
+            { unit: 'Unit 7', english: 'Was she at the beach yesterday? No, she wasn’t. She was at the aquarium.', chinese: '她昨天在海滩吗？不，她不在。她在水族馆。', grammar: '一般过去时一般疑问句' },
+            { unit: 'Unit 7', english: 'Where were they yesterday? They were at the bookstore.', chinese: '他们昨天在哪里？他们在书店。', grammar: '一般过去时（复数主语）' },
+            { unit: 'Unit 7', english: 'Were they at the bookstore yesterday? Yes, they were.', chinese: '他们昨天在书店吗？是的，他们在。', grammar: '一般过去时一般疑问句（复数）' },
+            { unit: 'Unit 7', english: 'How was the weather yesterday? It was sunny.', chinese: '昨天天气怎么样？天气晴朗。', grammar: '一般过去时（天气描述）' },
+            { unit: 'Unit 8', english: 'Where was the folder? It was on the table.', chinese: '文件夹在哪里？它在桌子上。', grammar: '一般过去时（物品位置）' },
+            { unit: 'Unit 8', english: 'What was on the table? A folder was on the table.', chinese: '桌子上有什么？桌子上有一个文件夹。', grammar: '一般过去时特殊疑问句' },
+            { unit: 'Unit 8', english: 'There were some magazines on the table.', chinese: '桌子上有一些杂志。', grammar: 'There be句型过去时（复数）' },
+            { unit: 'Unit 8', english: 'Were there any magazines on the table? No, there weren’t.', chinese: '桌子上有杂志吗？不，没有。', grammar: 'There be句型过去时疑问句' },
+            { unit: 'Unit 8', english: 'Stone is a hard, heavy material.', chinese: '石头是一种坚硬、重的材料。', grammar: '物质属性描述' }
+        ];
+
+        // 单词数据
+        const wordData = [
+            { unit: '三年级上学期单元展望', english: 'student', chinese: '学生' },
+            { unit: '三年级上学期单元展望', english: 'homework', chinese: '家庭作业' },
+            { unit: '三年级上学期单元展望', english: 'bedroom', chinese: '卧室' },
+            { unit: '三年级上学期单元展望', english: 'favorite', chinese: '最喜爱的' },
+            { unit: '三年级上学期单元展望', english: 'subject', chinese: '学科' },
+            { unit: '三年级上学期单元展望', english: 'math', chinese: '数学' },
+            { unit: '三年级上学期单元展望', english: 'music', chinese: '音乐' },
+            { unit: '三年级上学期单元展望', english: 'class', chinese: '课堂' },
+            { unit: '三年级上学期单元展望', english: 'breakfast', chinese: '早餐' },
+            { unit: '三年级上学期单元展望', english: 'lunch', chinese: '中餐' },
+            { unit: '三年级上学期单元展望', english: 'dinner', chinese: '晚餐' },
+            { unit: '三年级上学期单元展望', english: 'want', chinese: '想要' },
+            { unit: '三年级上学期单元展望', english: 'spaghetti', chinese: '意大利面' },
+            { unit: '三年级上学期单元展望', english: 'excited', chinese: '兴奋' },
+            { unit: '三年级上学期单元展望', english: 'video game', chinese: '视频游戏' },
+            { unit: '三年级上学期单元展望', english: 'living room', chinese: '客厅' },
+            { unit: '三年级上学期单元展望', english: 'karate', chinese: '空手道' },
+            { unit: '三年级上学期单元展望', english: 'when', chinese: '什么时候' },
+            { unit: '三年级上学期单元展望', english: 'smell', chinese: '闻起来' },
+            { unit: '三年级上学期单元展望', english: 'wear', chinese: '穿戴' },
+            { unit: '三年级上学期单元展望', english: 'Chinese', chinese: '中文' },
+            { unit: '三年级上学期单元展望', english: 'English', chinese: '英文' },
+            { unit: '三年级上学期单元展望', english: 'art', chinese: '艺术' },
+            { unit: '三年级上学期单元展望', english: 'science', chinese: '科学' },
+            { unit: '三年级上学期单元展望', english: 'geography', chinese: '地理' },
+            { unit: '三年级上学期单元展望', english: 'history', chinese: '历史' },
+            { unit: '三年级上学期单元展望', english: 'games', chinese: '游戏' },
+            { unit: '三年级上学期单元展望', english: 'swimming', chinese: '游泳' },
+            { unit: '三年级上学期单元展望', english: 'Monday', chinese: '周一' },
+            { unit: '三年级上学期单元展望', english: 'Tuesday', chinese: '周二' },
+            { unit: '三年级上学期单元展望', english: 'Wednesday', chinese: '周三' },
+            { unit: '三年级上学期单元展望', english: 'Thursday', chinese: '周四' },
+            { unit: '三年级上学期单元展望', english: 'Friday', chinese: '周五' },
+            { unit: '三年级上学期单元展望', english: 'Saturday', chinese: '周六' },
+            { unit: '三年级上学期单元展望', english: 'Sunday', chinese: '周日' },
+            { unit: '三年级上学期单元展望', english: 'date', chinese: '日期' },
+            { unit: '三年级上学期单元展望', english: 'January', chinese: '一月' },
+            { unit: '三年级上学期单元展望', english: 'February', chinese: '二月' },
+            { unit: '三年级上学期单元展望', english: 'March', chinese: '三月' },
+            { unit: '三年级上学期单元展望', english: 'April', chinese: '四月' },
+            { unit: '三年级上学期单元展望', english: 'May', chinese: '五月' },
+            { unit: '三年级上学期单元展望', english: 'June', chinese: '六月' },
+            { unit: '三年级上学期单元展望', english: 'July', chinese: '七月' },
+            { unit: '三年级上学期单元展望', english: 'August', chinese: '八月' },
+            { unit: '三年级上学期单元展望', english: 'September', chinese: '九月' },
+            { unit: '三年级上学期单元展望', english: 'October', chinese: '十月' },
+            { unit: '三年级上学期单元展望', english: 'November', chinese: '十一月' },
+            { unit: '三年级上学期单元展望', english: 'December', chinese: '十二月' },
+            { unit: '三年级上学期单元展望', english: 'first', chinese: '第一' },
+            { unit: '三年级上学期单元展望', english: 'second', chinese: '第二' },
+            { unit: '三年级上学期单元展望', english: 'third', chinese: '第三' },
+            { unit: '三年级上学期单元展望', english: 'fourth', chinese: '第四' },
+            { unit: '三年级上学期单元展望', english: 'twelfth', chinese: '第十二' },
+            { unit: '三年级上学期单元展望', english: 'twentieth', chinese: '第二十' },
+            { unit: '三年级上学期单元展望', english: 'twenty-first', chinese: '第二十一' },
+            { unit: '三年级上学期单元展望', english: 'twenty-second', chinese: '第二十二' },
+            { unit: '三年级上学期单元展望', english: 'twenty-third', chinese: '第二十三' },
+            { unit: '三年级上学期单元展望', english: 'twenty-eighth', chinese: '第二十八' },
+            { unit: '三年级上学期单元展望', english: 'thirtieth', chinese: '第三十' },
+            { unit: '三年级上学期单元展望', english: 'thirty-first', chinese: '第三十一' },
+            { unit: '三年级上学期单元展望', english: 'study for a test', chinese: '复习考试' },
+            { unit: '三年级上学期单元展望', english: 'take a test', chinese: '考试' },
+            { unit: '三年级上学期单元展望', english: 'check your homework', chinese: '检查作业' },
+            { unit: '三年级上学期单元展望', english: 'hand in your homework', chinese: '交作业' },
+            { unit: '三年级上学期单元展望', english: 'play in the snow', chinese: '玩雪' },
+            { unit: '三年级上学期单元展望', english: 'make a cake', chinese: '做蛋糕' },
+            { unit: '三年级上学期单元展望', english: 'ride a bike', chinese: '骑自行车' },
+            { unit: '三年级上学期单元展望', english: 'fly a kite', chinese: '放风筝' },
+            { unit: '三年级上学期单元展望', english: 'play with marbles', chinese: '玩弹珠' },
+            { unit: '三年级上学期单元展望', english: 'climb trees', chinese: '爬树' },
+            { unit: '三年级上学期单元展望', english: 'swim / go swimming', chinese: '游泳' },
+            { unit: '三年级上学期单元展望', english: 'eat icecreams', chinese: '吃冰淇淋' },
+            { unit: '三年级上学期单元展望', english: 'play football', chinese: '踢足球' },
+            { unit: '三年级上学期单元展望', english: 'write letters', chinese: '写信' },
+            { unit: '三年级上学期单元展望', english: 'watch TV', chinese: '看电视' },
+            { unit: '三年级上学期单元展望', english: 'read books', chinese: '读书' },
+            { unit: 'Unit 1', english: 'gum', chinese: '口香糖' },
+            { unit: 'Unit 1', english: 'popcorn', chinese: '爆米花' },
+            { unit: 'Unit 1', english: 'peanut', chinese: '花生' },
+            { unit: 'Unit 1', english: 'chocolate', chinese: '巧克力' },
+            { unit: 'Unit 1', english: 'potato chips', chinese: '薯片' },
+            { unit: 'Unit 1', english: 'soda', chinese: '苏打水' },
+            { unit: 'Unit 1', english: 'share', chinese: '分享' },
+            { unit: 'Unit 1', english: 'thirsty', chinese: '渴的' },
+            { unit: 'Unit 1', english: 'carrot', chinese: '胡萝卜' },
+            { unit: 'Unit 1', english: 'onion', chinese: '洋葱' },
+            { unit: 'Unit 1', english: 'pepper', chinese: '青椒' },
+            { unit: 'Unit 1', english: 'cabbage', chinese: '卷心菜' },
+            { unit: 'Unit 1', english: 'potato', chinese: '土豆' },
+            { unit: 'Unit 1', english: 'tomato', chinese: '西红柿' },
+            { unit: 'Unit 1', english: 'need', chinese: '需要' },
+            { unit: 'Unit 1', english: 'vegetable', chinese: '蔬菜' },
+            { unit: 'Unit 1', english: 'soup', chinese: '汤' },
+            { unit: 'Unit 1', english: 'hungry', chinese: '饿的' },
+            { unit: 'Unit 1', english: 'lunch', chinese: '午餐' },
+            { unit: 'Unit 1', english: 'salad', chinese: '沙拉' },
+            { unit: 'Unit 1', english: 'sound', chinese: '听起来' },
+            { unit: 'Unit 1', english: 'french fries', chinese: '炸薯条' },
+            { unit: 'Unit 1', english: 'try', chinese: '试' },
+            { unit: 'Unit 1', english: 'really', chinese: '真的' },
+            { unit: 'Unit 1', english: 'taste', chinese: '尝起来' },
+            { unit: 'Unit 1', english: 'healthy', chinese: '健康的' },
+            { unit: 'Unit 1', english: 'breakfast', chinese: '早餐' },
+            { unit: 'Unit 1', english: 'yogurt', chinese: '酸奶' },
+            { unit: 'Unit 1', english: 'dinner', chinese: '晚餐' },
+            { unit: 'Unit 1', english: 'chicken', chinese: '鸡肉' },
+            { unit: 'Unit 1', english: 'bread', chinese: '面包' },
+            { unit: 'Unit 1', english: 'juice', chinese: '果汁' },
+            { unit: 'Unit 1', english: 'steak', chinese: '牛排' },
+            { unit: 'Unit 1', english: 'cooking', chinese: '烹饪' },
+            { unit: 'Unit 1', english: 'omelet', chinese: '煎蛋，鸡蛋卷' },
+            { unit: 'Unit 1', english: 'smoothie', chinese: '冰沙' },
+            { unit: 'Unit 1', english: 'fruit salad', chinese: '水果沙拉' },
+            { unit: 'Unit 1', english: 'milkshake', chinese: '奶昔' },
+            { unit: 'Unit 1', english: 'peach', chinese: '桃子' },
+            { unit: 'Unit 1', english: 'list', chinese: '清单' },
+            { unit: 'Unit 2', english: 'town', chinese: '城镇' },
+            { unit: 'Unit 2', english: 'park', chinese: '公园' },
+            { unit: 'Unit 2', english: 'movie theater', chinese: '电影剧院' },
+            { unit: 'Unit 2', english: 'post office', chinese: '邮局' },
+            { unit: 'Unit 2', english: 'department store', chinese: '百货公司' },
+            { unit: 'Unit 2', english: 'library', chinese: '图书馆' },
+            { unit: 'Unit 2', english: 'between', chinese: '在…中间' },
+            { unit: 'Unit 2', english: 'mail', chinese: '邮件，邮寄' },
+            { unit: 'Unit 2', english: 'grocery', chinese: '杂货' },
+            { unit: 'Unit 2', english: 'kick', chinese: '踢' },
+            { unit: 'Unit 2', english: 'lost', chinese: '丢失，迷路' },
+            { unit: 'Unit 2', english: 'letter', chinese: '信件' },
+            { unit: 'Unit 2', english: 'glue', chinese: '胶棒' },
+            { unit: 'Unit 2', english: 'fold', chinese: '折' },
+            { unit: 'Unit 2', english: 'first', chinese: '第一，首先' },
+            { unit: 'Unit 2', english: 'then', chinese: '然后' },
+            { unit: 'Unit 2', english: 'finally', chinese: '最后' },
+            { unit: 'Unit 2', english: 'stand', chinese: '站立' },
+            { unit: 'Unit 2', english: 'color', chinese: '颜色' },
+            { unit: 'Unit 2', english: 'building', chinese: '建筑物' },
+            { unit: 'Unit 2', english: 'shape', chinese: '形状' },
+            { unit: 'Unit 2', english: 'supermarket', chinese: '超市' },
+            { unit: 'Unit 2', english: 'across', chinese: '穿过，横穿' },
+            { unit: 'Unit 2', english: 'borrow', chinese: '借' },
+            { unit: 'Unit 2', english: 'cut', chinese: '切，剪' },
+            { unit: 'Unit 2', english: 'next', chinese: '下一步' },
+            { unit: 'Unit 2', english: 'around', chinese: '周围' },
+            { unit: 'Unit 2', english: 'across from', chinese: '横穿' },
+            { unit: 'Unit 2', english: 'mail letters', chinese: '寄信' },
+            { unit: 'Unit 2', english: 'be helpful', chinese: '乐于助人的' },
+            { unit: 'Unit 2', english: 'kick a ball', chinese: '踢球' },
+            { unit: 'Unit 2', english: 'great job', chinese: '干得好' },
+            { unit: 'Unit 2', english: 'over there', chinese: '在那里' },
+            { unit: 'Unit 3', english: 'occupation', chinese: '职业' },
+            { unit: 'Unit 3', english: 'cashier', chinese: '收银员' },
+            { unit: 'Unit 3', english: 'librarian', chinese: '图书管理员' },
+            { unit: 'Unit 3', english: 'postal worker', chinese: '邮递员' },
+            { unit: 'Unit 3', english: 'salesperson', chinese: '销售员' },
+            { unit: 'Unit 3', english: 'server', chinese: '服务员' },
+            { unit: 'Unit 3', english: 'vet', chinese: '兽医' },
+            { unit: 'Unit 3', english: 'who', chinese: '谁' },
+            { unit: 'Unit 3', english: 'work', chinese: '工作' },
+            { unit: 'Unit 3', english: 'hospital', chinese: '医院' },
+            { unit: 'Unit 3', english: 'restaurant', chinese: '餐厅' },
+            { unit: 'Unit 3', english: 'cook', chinese: '厨师' },
+            { unit: 'Unit 3', english: 'driver', chinese: '司机' },
+            { unit: 'Unit 3', english: 'pilot', chinese: '飞行员' },
+            { unit: 'Unit 3', english: 'firefighter', chinese: '消防员' },
+            { unit: 'Unit 3', english: 'mom', chinese: '（口语）妈妈' },
+            { unit: 'Unit 3', english: 'present', chinese: '礼物' },
+            { unit: 'Unit 3', english: 'sweater', chinese: '毛衣' },
+            { unit: 'Unit 3', english: 'beautiful', chinese: '漂亮的' },
+            { unit: 'Unit 3', english: 'thoughtful', chinese: '体贴的' },
+            { unit: 'Unit 3', english: 'cold', chinese: '感冒' },
+            { unit: 'Unit 3', english: 'fever', chinese: '发烧' },
+            { unit: 'Unit 3', english: 'stomachache', chinese: '胃痛、腹痛' },
+            { unit: 'Unit 3', english: 'headache', chinese: '头痛' },
+            { unit: 'Unit 3', english: 'him', chinese: '他（宾格）' },
+            { unit: 'Unit 3', english: 'her', chinese: '她（宾格）' },
+            { unit: 'Unit 3', english: 'sick', chinese: '生病的' },
+            { unit: 'Unit 3', english: 'matter', chinese: '问题、麻烦' },
+            { unit: 'Unit 3', english: 'soup', chinese: '汤' },
+            { unit: 'Unit 3', english: 'doctor', chinese: '医生' },
+            { unit: 'Unit 3', english: 'sleep', chinese: '睡觉' },
+            { unit: 'Unit 3', english: 'make food', chinese: '做食物' },
+            { unit: 'Unit 3', english: 'help sick animals', chinese: '帮助生病的动物' },
+            { unit: 'Unit 3', english: 'fly planes', chinese: '驾驶飞机' },
+            { unit: 'Unit 3', english: 'shop for', chinese: '为…购物' },
+            { unit: 'Unit 4', english: 'family', chinese: '（家庭）' },
+            { unit: 'Unit 4', english: 'parents', chinese: '(父母亲)' },
+            { unit: 'Unit 4', english: 'grandparents', chinese: '（祖父母）' },
+            { unit: 'Unit 4', english: 'aunt', chinese: '（阿姨）' },
+            { unit: 'Unit 4', english: 'uncle', chinese: '（叔叔，伯伯）' },
+            { unit: 'Unit 4', english: 'cousin', chinese: '（表兄妹）' },
+            { unit: 'Unit 4', english: 'fork', chinese: '（叉）' },
+            { unit: 'Unit 4', english: 'knife', chinese: '(刀)' },
+            { unit: 'Unit 4', english: 'spoon', chinese: '（勺子）' },
+            { unit: 'Unit 4', english: 'plate', chinese: '（盘子）' },
+            { unit: 'Unit 4', english: 'bowl', chinese: '（碗）' },
+            { unit: 'Unit 4', english: 'cup', chinese: '（杯）' },
+            { unit: 'Unit 4', english: 'chopsticks', chinese: '（筷子）' },
+            { unit: 'Unit 4', english: 'helpful', chinese: '（乐于助人的）' },
+            { unit: 'Unit 4', english: 'scissors', chinese: '（剪刀）' },
+            { unit: 'Unit 4', english: 'use', chinese: '（使用）' },
+            { unit: 'Unit 4', english: 'Mexico', chinese: '（墨西哥）' },
+            { unit: 'Unit 4', english: 'Japan', chinese: '（日本）' },
+            { unit: 'Unit 4', english: 'Russia', chinese: '（俄罗斯）' },
+            { unit: 'Unit 4', english: 'Turkey', chinese: '（土耳其）' },
+            { unit: 'Unit 4', english: 'country', chinese: '（国家）' },
+            { unit: 'Unit 4', english: 'flag', chinese: '（旗帜）' },
+            { unit: 'Unit 5', english: 'tall', chinese: '高的' },
+            { unit: 'Unit 5', english: 'short', chinese: '矮的' },
+            { unit: 'Unit 5', english: 'old', chinese: '年老的' },
+            { unit: 'Unit 5', english: 'young', chinese: '年轻的' },
+            { unit: 'Unit 5', english: 'strong', chinese: '强壮的' },
+            { unit: 'Unit 5', english: 'weak', chinese: '虚弱的' },
+            { unit: 'Unit 5', english: 'thicker', chinese: '更厚的' },
+            { unit: 'Unit 5', english: 'thinner', chinese: '更薄的' },
+            { unit: 'Unit 5', english: 'clean', chinese: '干净的' },
+            { unit: 'Unit 5', english: 'dirty', chinese: '脏的' },
+            { unit: 'Unit 5', english: 'pretty', chinese: '漂亮的' },
+            { unit: 'Unit 5', english: 'ugly', chinese: '丑陋的' },
+            { unit: 'Unit 5', english: 'hard', chinese: '硬的' },
+            { unit: 'Unit 5', english: 'soft', chinese: '软的' },
+            { unit: 'Unit 5', english: 'heavy', chinese: '重的' },
+            { unit: 'Unit 5', english: 'light', chinese: '轻的' },
+            { unit: 'Unit 6', english: 'make my bed', chinese: '整理床铺' },
+            { unit: 'Unit 6', english: 'clean my room', chinese: '打扫房间' },
+            { unit: 'Unit 6', english: 'do laundry', chinese: '洗衣服' },
+            { unit: 'Unit 6', english: 'walk the dog', chinese: '遛狗' },
+            { unit: 'Unit 6', english: 'set the table', chinese: '摆餐具' },
+            { unit: 'Unit 6', english: 'wash the dishes', chinese: '洗碗' },
+            { unit: 'Unit 6', english: 'sweep the floor', chinese: '扫地' },
+            { unit: 'Unit 6', english: 'take out the garbage', chinese: '倒垃圾' },
+            { unit: 'Unit 6', english: 'clean the bathroom', chinese: '打扫浴室' },
+            { unit: 'Unit 6', english: 'wash the car', chinese: '洗车' },
+            { unit: 'Unit 6', english: 'vacuum the carpet', chinese: '用吸尘器清理地毯' },
+            { unit: 'Unit 6', english: 'water the plants', chinese: '浇花' },
+            { unit: 'Unit 6', english: 'milk the cows', chinese: '挤牛奶' },
+            { unit: 'Unit 6', english: 'feed the chickens', chinese: '喂鸡' },
+            { unit: 'Unit 6', english: 'pick vegetables', chinese: '摘蔬菜' },
+            { unit: 'Unit 6', english: 'collect eggs', chinese: '收鸡蛋' },
+            { unit: 'Unit 7', english: 'beach', chinese: '海滩' },
+            { unit: 'Unit 7', english: 'aquarium', chinese: '水族馆' },
+            { unit: 'Unit 7', english: 'amusement park', chinese: '游乐园' },
+            { unit: 'Unit 7', english: 'museum', chinese: '博物馆' },
+            { unit: 'Unit 7', english: 'hotel', chinese: '酒店' },
+            { unit: 'Unit 7', english: 'pool', chinese: '游泳池' },
+            { unit: 'Unit 7', english: 'bookstore', chinese: '书店' },
+            { unit: 'Unit 7', english: 'pharmacy', chinese: '药店' },
+            { unit: 'Unit 7', english: 'toy store', chinese: '玩具店' },
+            { unit: 'Unit 7', english: 'hair salon', chinese: '理发店' },
+            { unit: 'Unit 7', english: 'coffee shop', chinese: '咖啡店' },
+            { unit: 'Unit 7', english: 'flower shop', chinese: '花店' },
+            { unit: 'Unit 7', english: 'sunny', chinese: '晴朗的' },
+            { unit: 'Unit 7', english: 'rainy', chinese: '下雨的' },
+            { unit: 'Unit 7', english: 'cloudy', chinese: '多云的' },
+            { unit: 'Unit 7', english: 'windy', chinese: '有风的' },
+            { unit: 'Unit 7', english: 'stormy', chinese: '暴风雨的' },
+            { unit: 'Unit 7', english: 'snowy', chinese: '下雪的' },
+            { unit: 'Unit 8', english: 'folder', chinese: '文件夹' },
+            { unit: 'Unit 8', english: 'lunchbox', chinese: '午餐盒' },
+            { unit: 'Unit 8', english: 'water bottle', chinese: '水瓶' },
+            { unit: 'Unit 8', english: 'dictionary', chinese: '字典' },
+            { unit: 'Unit 8', english: 'calculator', chinese: '计算器' },
+            { unit: 'Unit 8', english: 'stapler', chinese: '订书机' },
+            { unit: 'Unit 8', english: 'magazine', chinese: '杂志' },
+            { unit: 'Unit 8', english: 'poster', chinese: '海报' },
+            { unit: 'Unit 8', english: 'pencil sharpener', chinese: '卷笔刀' },
+            { unit: 'Unit 8', english: 'paintbrush', chinese: '画笔' },
+            { unit: 'Unit 8', english: 'glue stick', chinese: '胶棒' },
+            { unit: 'Unit 8', english: 'scissors', chinese: '剪刀' },
+            { unit: 'Unit 8', english: 'stone', chinese: '石头' },
+            { unit: 'Unit 8', english: 'metal', chinese: '金属' },
+            { unit: 'Unit 8', english: 'wood', chinese: '木头' },
+            { unit: 'Unit 8', english: 'cloth', chinese: '布料' }
+        ];
+
+        // 初始化变量
+        let currentMode = 'sentence'; // sentence, word, dictation
+        let currentDictationMode = 'chineseToEnglish'; // chineseToEnglish, englishToChinese
+        let currentIndex = 0;
+        let currentItems = [...sentenceData];
+        let favorites = JSON.parse(localStorage.getItem('englishFavorites')) || [];
+        
+        // DOM元素
+        const flashcard = document.getElementById('flashcard');
+        const sentenceFront = document.getElementById('sentenceFront');
+        const sentenceBack = document.getElementById('sentenceBack');
+        const wordFront = document.getElementById('wordFront');
+        const wordBack = document.getElementById('wordBack');
+        const dictationFront = document.getElementById('dictationFront');
+        const dictationBack = document.getElementById('dictationBack');
+        const dictationEnglishToChineseFront = document.getElementById('dictationEnglishToChineseFront');
+        const dictationEnglishToChineseBack = document.getElementById('dictationEnglishToChineseBack');
+        
+        const sentenceText = document.getElementById('sentenceText');
+        const grammarHint = document.getElementById('grammarHint');
+        const grammarContent = document.getElementById('grammarContent');
+        const chineseMeaning = document.getElementById('chineseMeaning');
+        const unitTag = document.getElementById('unitTag');
+        const showGrammarBtn = document.getElementById('showGrammarBtn');
+        const favoriteBtn = document.getElementById('favoriteBtn');
+        
+        const wordText = document.getElementById('wordText');
+        const wordMeaning = document.getElementById('wordMeaning');
+        const wordUnitTag = document.getElementById('wordUnitTag');
+        const wordFavoriteBtn = document.getElementById('wordFavoriteBtn');
+        
+        const dictationPrompt = document.getElementById('dictationPrompt');
+        const dictationInstruction = document.getElementById('dictationInstruction');
+        const dictationInput = document.getElementById('dictationInput');
+        const dictationResult = document.getElementById('dictationResult');
+        const resultMessage = document.getElementById('resultMessage');
+        const correctAnswer = document.getElementById('correctAnswer');
+        const dictationWord = document.getElementById('dictationWord');
+        const dictationAnswer = document.getElementById('dictationAnswer');
+        const dictationUnitTag = document.getElementById('dictationUnitTag');
+        const checkDictationBtn = document.getElementById('checkDictationBtn');
+        
+        const dictationEnglishToChinesePrompt = document.getElementById('dictationEnglishToChinesePrompt');
+        const dictationEnglishToChineseInstruction = document.getElementById('dictationEnglishToChineseInstruction');
+        const dictationEnglishToChineseInput = document.getElementById('dictationEnglishToChineseInput');
+        const dictationEnglishToChineseResult = document.getElementById('dictationEnglishToChineseResult');
+        const resultMessageEnglishToChinese = document.getElementById('resultMessageEnglishToChinese');
+        const correctAnswerEnglishToChinese = document.getElementById('correctAnswerEnglishToChinese');
+        const dictationEnglishToChineseWord = document.getElementById('dictationEnglishToChineseWord');
+        const dictationEnglishToChineseAnswer = document.getElementById('dictationEnglishToChineseAnswer');
+        const dictationEnglishToChineseUnitTag = document.getElementById('dictationEnglishToChineseUnitTag');
+        const checkDictationEnglishToChineseBtn = document.getElementById('checkDictationEnglishToChineseBtn');
+        
+        const flipBtn = document.getElementById('flipBtn');
+        const speakBtn = document.getElementById('speakBtn');
+        const nextCardBtn = document.getElementById('nextCardBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const unitSelect = document.getElementById('unitSelect');
+        const studyMode = document.getElementById('studyMode');
+        const viewFavoritesBtn = document.getElementById('viewFavoritesBtn');
+        const favoritesModal = document.getElementById('favoritesModal');
+        const closeModalBtn = document.getElementById('closeModalBtn');
+        const favoritesContainer = document.getElementById('favoritesContainer');
+        const emptyFavoritesMessage = document.getElementById('emptyFavoritesMessage');
+        const currentIndexSpan = document.getElementById('currentIndex');
+        const totalItemsSpan = document.getElementById('totalItems');
+        
+        const sentenceModeBtn = document.getElementById('sentenceModeBtn');
+        const wordModeBtn = document.getElementById('wordModeBtn');
+        const dictationModeBtn = document.getElementById('dictationModeBtn');
+        const dictationModeSelector = document.getElementById('dictationModeSelector');
+        const chineseToEnglishBtn = document.getElementById('chineseToEnglishBtn');
+        const englishToChineseBtn = document.getElementById('englishToChineseBtn');
+        
+        // 初始化
+        function init() {
+            updateTotalItems();
+            displayItem(currentIndex);
+            updateFavoriteButton();
+            
+            // 事件监听
+            flashcard.addEventListener('click', flipCard);
+            flipBtn.addEventListener('click', flipCard);
+            speakBtn.addEventListener('click', speakItem);
+            nextCardBtn.addEventListener('click', nextRandomItem);
+            nextBtn.addEventListener('click', nextRandomItem);
+            
+            // 修复问题1：收藏按钮点击时阻止事件冒泡
+            favoriteBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleFavorite();
+            });
+            
+            wordFavoriteBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                toggleFavorite();
+            });
+            
+            showGrammarBtn.addEventListener('click', showGrammarHint);
+            unitSelect.addEventListener('change', filterByUnit);
+            studyMode.addEventListener('change', filterByStudyMode);
+            viewFavoritesBtn.addEventListener('click', showFavoritesModal);
+            closeModalBtn.addEventListener('click', hideFavoritesModal);
+            checkDictationBtn.addEventListener('click', checkDictation);
+            checkDictationEnglishToChineseBtn.addEventListener('click', checkDictationEnglishToChinese);
+            
+            dictationInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkDictation();
+                }
+            });
+            
+            dictationEnglishToChineseInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    checkDictationEnglishToChinese();
+                }
+            });
+            
+            // 模式切换按钮
+            sentenceModeBtn.addEventListener('click', () => switchMode('sentence'));
+            wordModeBtn.addEventListener('click', () => switchMode('word'));
+            dictationModeBtn.addEventListener('click', () => switchMode('dictation'));
+            
+            // 听写模式切换按钮
+            chineseToEnglishBtn.addEventListener('click', () => switchDictationMode('chineseToEnglish'));
+            englishToChineseBtn.addEventListener('click', () => switchDictationMode('englishToChinese'));
+            
+            // 点击模态框外部关闭
+            favoritesModal.addEventListener('click', function(e) {
+                if (e.target === favoritesModal) {
+                    hideFavoritesModal();
+                }
+            });
+            
+            // 初始化语音合成
+            window.speechSynthesis.getVoices();
+        }
+        
+        // 切换模式
+        function switchMode(mode) {
+            currentMode = mode;
+            
+            // 更新按钮状态
+            sentenceModeBtn.classList.remove('active');
+            wordModeBtn.classList.remove('active');
+            dictationModeBtn.classList.remove('active');
+            
+            if (mode === 'sentence') {
+                sentenceModeBtn.classList.add('active');
+                currentItems = [...sentenceData];
+                dictationModeSelector.classList.remove('active');
+            } else if (mode === 'word') {
+                wordModeBtn.classList.add('active');
+                currentItems = [...wordData];
+                dictationModeSelector.classList.remove('active');
+            } else if (mode === 'dictation') {
+                dictationModeBtn.classList.add('active');
+                currentItems = [...wordData];
+                dictationModeSelector.classList.add('active');
+            }
+            
+            // 隐藏所有卡片面
+            sentenceFront.style.display = 'none';
+            sentenceBack.style.display = 'none';
+            wordFront.style.display = 'none';
+            wordBack.style.display = 'none';
+            dictationFront.style.display = 'none';
+            dictationBack.style.display = 'none';
+            dictationEnglishToChineseFront.style.display = 'none';
+            dictationEnglishToChineseBack.style.display = 'none';
+            
+            // 修复：始终显示当前模式的背面卡片
+            if (mode === 'sentence') {
+                sentenceFront.style.display = 'flex';
+                sentenceBack.style.display = 'flex';
+            } else if (mode === 'word') {
+                wordFront.style.display = 'flex';
+                wordBack.style.display = 'flex';
+            } else if (mode === 'dictation') {
+                if (currentDictationMode === 'chineseToEnglish') {
+                    dictationFront.style.display = 'flex';
+                    dictationBack.style.display = 'flex';
+                } else {
+                    dictationEnglishToChineseFront.style.display = 'flex';
+                    dictationEnglishToChineseBack.style.display = 'flex';
+                }
+            }
+            
+            // 确保卡片回到正面
+            flashcard.classList.remove('flipped');
+            
+            // 重置听写状态
+            if (mode === 'dictation') {
+                dictationResult.classList.remove('correct', 'incorrect');
+                dictationInput.value = '';
+                dictationEnglishToChineseResult.classList.remove('correct', 'incorrect');
+                dictationEnglishToChineseInput.value = '';
+            }
+            
+            // 隐藏语法提示
+            grammarHint.classList.remove('show');
+            
+            // 应用当前筛选
+            filterByStudyMode();
+            
+            // 重置索引并显示第一个项目
+            currentIndex = 0;
+            if (currentItems.length > 0) {
+                displayItem(currentIndex);
+            } else {
+                showEmptyState();
+            }
+            
+            updateTotalItems();
+        }
+        
+        // 切换听写模式
+        function switchDictationMode(mode) {
+            currentDictationMode = mode;
+            
+            // 更新按钮状态
+            chineseToEnglishBtn.classList.remove('active');
+            englishToChineseBtn.classList.remove('active');
+            
+            if (mode === 'chineseToEnglish') {
+                chineseToEnglishBtn.classList.add('active');
+                if (currentMode === 'dictation') {
+                    dictationFront.style.display = 'flex';
+                    dictationBack.style.display = 'flex';
+                    dictationEnglishToChineseFront.style.display = 'none';
+                    dictationEnglishToChineseBack.style.display = 'none';
+                    flashcard.classList.remove('flipped');
+                }
+            } else {
+                englishToChineseBtn.classList.add('active');
+                if (currentMode === 'dictation') {
+                    dictationFront.style.display = 'none';
+                    dictationBack.style.display = 'none';
+                    dictationEnglishToChineseFront.style.display = 'flex';
+                    dictationEnglishToChineseBack.style.display = 'flex';
+                    flashcard.classList.remove('flipped');
+                }
+            }
+            
+            // 重置听写状态
+            dictationResult.classList.remove('correct', 'incorrect');
+            dictationInput.value = '';
+            dictationEnglishToChineseResult.classList.remove('correct', 'incorrect');
+            dictationEnglishToChineseInput.value = '';
+            
+            // 重新显示当前项目
+            if (currentItems.length > 0) {
+                displayItem(currentIndex);
+            }
+        }
+        
+        // 显示项目
+        function displayItem(index) {
+            if (currentItems.length === 0) {
+                showEmptyState();
+                return;
+            }
+            
+            const item = currentItems[index];
+            
+            if (currentMode === 'sentence') {
+                // 句型模式
+                sentenceText.textContent = item.english;
+                grammarContent.textContent = item.grammar;
+                chineseMeaning.textContent = item.chinese;
+                unitTag.textContent = item.unit;
+            } else if (currentMode === 'word') {
+                // 单词模式
+                wordText.textContent = item.english;
+                wordMeaning.textContent = item.chinese; // 修复问题2：确保单词背面有中文意思
+                wordUnitTag.textContent = item.unit;
+            } else if (currentMode === 'dictation') {
+                // 听写模式
+                if (currentDictationMode === 'chineseToEnglish') {
+                    // 中到英模式
+                    dictationPrompt.textContent = item.chinese;
+                    dictationWord.textContent = item.english;
+                    dictationAnswer.textContent = item.chinese;
+                    dictationUnitTag.textContent = item.unit;
+                    dictationInput.value = '';
+                    dictationResult.classList.remove('correct', 'incorrect');
+                    dictationInstruction.textContent = '请输入对应的英文单词：';
+                } else {
+                    // 英到中模式
+                    dictationEnglishToChinesePrompt.textContent = item.english;
+                    dictationEnglishToChineseWord.textContent = item.english;
+                    dictationEnglishToChineseAnswer.textContent = item.chinese;
+                    dictationEnglishToChineseUnitTag.textContent = item.unit;
+                    dictationEnglishToChineseInput.value = '';
+                    dictationEnglishToChineseResult.classList.remove('correct', 'incorrect');
+                    dictationEnglishToChineseInstruction.textContent = '请输入对应的中文意思：';
+                }
+            }
+            
+            currentIndexSpan.textContent = index + 1;
+            updateFavoriteButton();
+        }
+        
+        // 显示空状态
+        function showEmptyState() {
+            if (currentMode === 'sentence') {
+                sentenceText.textContent = '无句型';
+                grammarContent.textContent = '';
+                chineseMeaning.textContent = '';
+                unitTag.textContent = '';
+            } else if (currentMode === 'word') {
+                wordText.textContent = '无单词';
+                wordMeaning.textContent = '';
+                wordUnitTag.textContent = '';
+            } else if (currentMode === 'dictation') {
+                if (currentDictationMode === 'chineseToEnglish') {
+                    dictationPrompt.textContent = '无单词';
+                    dictationWord.textContent = '';
+                    dictationAnswer.textContent = '';
+                    dictationUnitTag.textContent = '';
+                } else {
+                    dictationEnglishToChinesePrompt.textContent = '无单词';
+                    dictationEnglishToChineseWord.textContent = '';
+                    dictationEnglishToChineseAnswer.textContent = '';
+                    dictationEnglishToChineseUnitTag.textContent = '';
+                }
+            }
+            
+            currentIndexSpan.textContent = '0';
+        }
+        
+        // 翻转卡片
+        function flipCard() {
+            // 在听写模式下，点击卡片本身不翻转
+            if (currentMode === 'dictation' && event.target.closest('.card-front')) {
+                return;
+            }
+            
+            flashcard.classList.toggle('flipped');
+            
+            // 如果是句型模式，翻到背面时隐藏语法提示
+            if (currentMode === 'sentence' && flashcard.classList.contains('flipped')) {
+                grammarHint.classList.remove('show');
+            }
+        }
+        
+        // 显示语法提示
+        function showGrammarHint() {
+            event.stopPropagation(); // 防止触发卡片翻转
+            grammarHint.classList.toggle('show');
+            
+            // 更新按钮文本
+            if (grammarHint.classList.contains('show')) {
+                showGrammarBtn.innerHTML = '<i class="fas fa-eye-slash"></i> 隐藏语法提示';
+            } else {
+                showGrammarBtn.innerHTML = '<i class="fas fa-lightbulb"></i> 显示语法提示';
+            }
+        }
+        
+        // 发音
+        function speakItem() {
+            let textToSpeak = '';
+            
+            if (currentMode === 'sentence') {
+                textToSpeak = currentItems[currentIndex].english;
+            } else if (currentMode === 'word' || currentMode === 'dictation') {
+                textToSpeak = currentItems[currentIndex].english;
+            }
+            
+            const utterance = new SpeechSynthesisUtterance(textToSpeak);
+            
+            // 设置美式英语发音
+            const voices = window.speechSynthesis.getVoices();
+            const englishVoice = voices.find(voice => 
+                voice.lang.startsWith('en') && voice.name.includes('US')
+            );
+            
+            if (englishVoice) {
+                utterance.voice = englishVoice;
+            }
+            
+            utterance.lang = 'en-US';
+            utterance.rate = 0.7;
+            
+            // 确保发音时不会触发卡片翻转
+            event.stopPropagation();
+            
+            window.speechSynthesis.speak(utterance);
+        }
+        
+        // 随机下一个项目
+        function nextRandomItem() {
+            if (currentItems.length === 0) return;
+            
+            // 确保卡片回到正面
+            flashcard.classList.remove('flipped');
+            
+            // 隐藏语法提示
+            grammarHint.classList.remove('show');
+            showGrammarBtn.innerHTML = '<i class="fas fa-lightbulb"></i> 显示语法提示';
+            
+            // 重置听写状态
+            if (currentMode === 'dictation') {
+                dictationResult.classList.remove('correct', 'incorrect');
+                dictationInput.value = '';
+                dictationEnglishToChineseResult.classList.remove('correct', 'incorrect');
+                dictationEnglishToChineseInput.value = '';
+            }
+            
+            // 根据学习模式选择下一个项目
+            let newIndex;
+            if (studyMode.value === 'random') {
+                // 随机选择
+                do {
+                    newIndex = Math.floor(Math.random() * currentItems.length);
+                } while (newIndex === currentIndex && currentItems.length > 1);
+            } else {
+                // 顺序选择
+                newIndex = (currentIndex + 1) % currentItems.length;
+            }
+            
+            currentIndex = newIndex;
+            displayItem(currentIndex);
+        }
+        
+        // 收藏/取消收藏项目
+        function toggleFavorite() {
+            const currentItem = currentItems[currentIndex];
+            const itemType = currentMode === 'sentence' ? 'sentence' : 'word';
+            const itemKey = `${itemType}-${currentItem.unit}-${currentItem.english}`;
+            
+            const favoriteIndex = favorites.findIndex(fav => fav.key === itemKey);
+            
+            if (favoriteIndex === -1) {
+                // 添加到收藏
+                favorites.push({
+                    key: itemKey,
+                    type: itemType,
+                    english: currentItem.english,
+                    chinese: currentItem.chinese,
+                    unit: currentItem.unit,
+                    grammar: currentItem.grammar || ''
+                });
+            } else {
+                // 从收藏中移除
+                favorites.splice(favoriteIndex, 1);
+            }
+            
+            // 保存到本地存储
+            localStorage.setItem('englishFavorites', JSON.stringify(favorites));
+            
+            // 更新按钮状态
+            updateFavoriteButton();
+            
+            // 如果当前是"仅学生词本"模式，需要更新项目列表
+            if (studyMode.value === 'favorites') {
+                filterByStudyMode();
+            }
+        }
+        
+        // 更新收藏按钮状态
+        function updateFavoriteButton() {
+            if (currentItems.length === 0) return;
+            
+            const currentItem = currentItems[currentIndex];
+            const itemType = currentMode === 'sentence' ? 'sentence' : 'word';
+            const itemKey = `${itemType}-${currentItem.unit}-${currentItem.english}`;
+            
+            const isFavorited = favorites.some(fav => fav.key === itemKey);
+            
+            const heartIcon = favoriteBtn.querySelector('i');
+            const wordHeartIcon = wordFavoriteBtn.querySelector('i');
+            
+            if (isFavorited) {
+                favoriteBtn.classList.add('favorited');
+                wordFavoriteBtn.classList.add('favorited');
+                heartIcon.className = 'fas fa-heart';
+                wordHeartIcon.className = 'fas fa-heart';
+            } else {
+                favoriteBtn.classList.remove('favorited');
+                wordFavoriteBtn.classList.remove('favorited');
+                heartIcon.className = 'far fa-heart';
+                wordHeartIcon.className = 'far fa-heart';
+            }
+        }
+        
+        // 按单元筛选项目
+        function filterByUnit() {
+            const selectedUnit = unitSelect.value;
+            
+            if (currentMode === 'sentence') {
+                currentItems = selectedUnit === 'all' 
+                    ? [...sentenceData] 
+                    : sentenceData.filter(item => item.unit === selectedUnit);
+            } else {
+                currentItems = selectedUnit === 'all' 
+                    ? [...wordData] 
+                    : wordData.filter(item => item.unit === selectedUnit);
+            }
+            
+            // 应用学习模式筛选
+            filterByStudyMode();
+            
+            // 重置索引并显示第一个项目
+            currentIndex = 0;
+            if (currentItems.length > 0) {
+                displayItem(currentIndex);
+            } else {
+                showEmptyState();
+            }
+            
+            updateTotalItems();
+        }
+        
+        // 按学习模式筛选
+        function filterByStudyMode() {
+            const mode = studyMode.value;
+            
+            if (mode === 'favorites') {
+                // 仅显示收藏的项目
+                const filteredFavorites = favorites.filter(fav => 
+                    (currentMode === 'sentence' && fav.type === 'sentence') ||
+                    (currentMode !== 'sentence' && fav.type === 'word')
+                );
+                
+                // 转换为当前模式的数据格式
+                currentItems = filteredFavorites.map(fav => ({
+                    english: fav.english,
+                    chinese: fav.chinese,
+                    unit: fav.unit,
+                    grammar: fav.grammar
+                }));
+            } else {
+                // 显示当前单元的所有项目
+                const selectedUnit = unitSelect.value;
+                
+                if (currentMode === 'sentence') {
+                    currentItems = selectedUnit === 'all' 
+                        ? [...sentenceData] 
+                        : sentenceData.filter(item => item.unit === selectedUnit);
+                } else {
+                    currentItems = selectedUnit === 'all' 
+                        ? [...wordData] 
+                        : wordData.filter(item => item.unit === selectedUnit);
+                }
+            }
+            
+            // 重置索引
+            currentIndex = 0;
+            if (currentItems.length > 0) {
+                displayItem(currentIndex);
+            } else {
+                showEmptyState();
+            }
+            
+            updateTotalItems();
+        }
+        
+        // 检查听写答案（中到英）
+        function checkDictation() {
+            if (currentItems.length === 0) return;
+            
+            const userAnswer = dictationInput.value.trim().toLowerCase();
+            const correctAnswerText = currentItems[currentIndex].english.toLowerCase();
+            
+            dictationResult.classList.remove('correct', 'incorrect');
+            
+            if (userAnswer === correctAnswerText) {
+                // 答案正确
+                dictationResult.classList.add('correct');
+                resultMessage.textContent = '✓ 正确！';
+                correctAnswer.innerHTML = `<strong>正确答案:</strong> ${currentItems[currentIndex].english}`;
+            } else {
+                // 答案错误
+                dictationResult.classList.add('incorrect');
+                resultMessage.textContent = '✗ 不正确';
+                correctAnswer.innerHTML = `<strong>正确答案:</strong> ${currentItems[currentIndex].english}`;
+            }
+            
+            // 滚动到结果
+            dictationResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // 检查听写答案（英到中）
+        function checkDictationEnglishToChinese() {
+            if (currentItems.length === 0) return;
+            
+            const userAnswer = dictationEnglishToChineseInput.value.trim();
+            const correctAnswerText = currentItems[currentIndex].chinese;
+            
+            dictationEnglishToChineseResult.classList.remove('correct', 'incorrect');
+            
+            if (userAnswer === correctAnswerText) {
+                // 答案正确
+                dictationEnglishToChineseResult.classList.add('correct');
+                resultMessageEnglishToChinese.textContent = '✓ 正确！';
+                correctAnswerEnglishToChinese.innerHTML = `<strong>正确答案:</strong> ${currentItems[currentIndex].chinese}`;
+            } else {
+                // 答案错误
+                dictationEnglishToChineseResult.classList.add('incorrect');
+                resultMessageEnglishToChinese.textContent = '✗ 不正确';
+                correctAnswerEnglishToChinese.innerHTML = `<strong>正确答案:</strong> ${currentItems[currentIndex].chinese}`;
+            }
+            
+            // 滚动到结果
+            dictationEnglishToChineseResult.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+        
+        // 更新总项目数显示
+        function updateTotalItems() {
+            totalItemsSpan.textContent = currentItems.length;
+        }
+        
+        // 显示收藏模态框
+        function showFavoritesModal() {
+            renderFavoritesList();
+            favoritesModal.style.display = 'flex';
+        }
+        
+        // 隐藏收藏模态框
+        function hideFavoritesModal() {
+            favoritesModal.style.display = 'none';
+        }
+        
+        // 渲染收藏列表
+        function renderFavoritesList() {
+            if (favorites.length === 0) {
+                emptyFavoritesMessage.style.display = 'block';
+                favoritesContainer.innerHTML = '';
+                return;
+            }
+            
+            emptyFavoritesMessage.style.display = 'none';
+            
+            let favoritesHTML = '<div class="favorites-list">';
+            
+            favorites.forEach((item, index) => {
+                favoritesHTML += `
+                    <div class="favorite-item">
+                        <div>
+                            <div class="favorite-word">${item.english}</div>
+                            <div class="favorite-meaning">${item.chinese}</div>
+                            <div class="favorite-unit">${item.unit} - ${item.type === 'sentence' ? '句型' : '单词'}</div>
+                        </div>
+                        <button class="remove-btn" data-index="${index}">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            });
+            
+            favoritesHTML += '</div>';
+            favoritesContainer.innerHTML = favoritesHTML;
+            
+            // 添加移除按钮事件监听
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const index = parseInt(this.getAttribute('data-index'));
+                    removeFromFavorites(index);
+                });
+            });
+        }
+        
+        // 从收藏中移除项目
+        function removeFromFavorites(index) {
+            favorites.splice(index, 1);
+            localStorage.setItem('englishFavorites', JSON.stringify(favorites));
+            renderFavoritesList();
+            
+            // 更新当前收藏按钮状态（如果正在显示被移除的项目）
+            updateFavoriteButton();
+            
+            // 如果当前是"仅学生词本"模式，需要更新项目列表
+            if (studyMode.value === 'favorites') {
+                filterByStudyMode();
+            }
+        }
+        
+        // 初始化应用
+        init();
+    </script>
+</body>
+</html>
